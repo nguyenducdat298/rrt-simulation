@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mô phỏng Thuật toán RRT / RRT*</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Mô phỏng RRT</h1>
+        <p class="subtitle">Rapidly-exploring Random Tree</p>
+      </div>
+
+      <section class="panel">
+        <h2>Điều khiển</h2>
+        <div class="btn-row">
+          <button id="btn-play" class="btn primary">▶ Chạy</button>
+          <button id="btn-step" class="btn">⏭ 1 Bước</button>
+          <button id="btn-reset" class="btn">↺ Đặt lại cây</button>
+        </div>
+        <div class="mode-toggle">
+          <label class="toggle-label">
+            <input type="checkbox" id="chk-rrt-star" />
+            <span>Bật <strong>RRT*</strong> (tối ưu lại đường đi)</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Tham số thuật toán</h2>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="slider-step">Bước tiến (Step size)</label>
+            <span id="val-step" class="badge">24 px</span>
+          </div>
+          <input type="range" id="slider-step" min="8" max="60" value="24" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="slider-bias">Hướng về đích (Goal bias)</label>
+            <span id="val-bias" class="badge">10%</span>
+          </div>
+          <input type="range" id="slider-bias" min="0" max="40" value="10" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="slider-speed">Tốc độ mô phỏng</label>
+            <span id="val-speed" class="badge">5 bước/khung</span>
+          </div>
+          <input type="range" id="slider-speed" min="1" max="30" value="5" />
+        </div>
+
+        <div class="control-group" id="rewire-group" style="display: none;">
+          <div class="label-row">
+            <label for="slider-rewire">Bán kính nối lại (RRT*)</label>
+            <span id="val-rewire" class="badge">55 px</span>
+          </div>
+          <input type="range" id="slider-rewire" min="25" max="120" value="55" />
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Bản đồ & Vật cản</h2>
+        <div class="preset-grid">
+          <button class="btn small preset-btn" data-preset="maze">Mê cung</button>
+          <button class="btn small preset-btn" data-preset="narrow">Khe hẹp</button>
+          <button class="btn small preset-btn" data-preset="blocks">Nhiều khối</button>
+          <button class="btn small preset-btn" data-preset="empty">Trống</button>
+        </div>
+        <button id="btn-clear-obs" class="btn full danger-outline">Xóa hết vật cản</button>
+        <p class="hint">
+          💡 <strong>Kéo</strong> điểm xanh/đỏ để đổi vị trí.<br />
+          💡 <strong>Kéo chuột</strong> trên nền trống để vẽ thêm vật cản.<br />
+          💡 <strong>Nhấp chuột phải</strong> vào vật cản để xóa.
+        </p>
+      </section>
+
+      <section class="panel stats-panel">
+        <h2>Thống kê</h2>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Số lượt lặp</span>
+            <span id="stat-iter" class="stat-val">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Số nút cây</span>
+            <span id="stat-nodes" class="stat-val">1</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Trạng thái</span>
+            <span id="stat-status" class="stat-val status-wait">Chờ chạy</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Độ dài đường đi</span>
+            <span id="stat-length" class="stat-val">—</span>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="stage">
+      <div class="canvas-wrap">
+        <canvas id="canvas"></canvas>
+        <div class="legend">
+          <span class="leg-item"><i class="dot start"></i> Xuất phát (q_init)</span>
+          <span class="leg-item"><i class="dot goal"></i> Đích (q_goal)</span>
+          <span class="leg-item"><i class="dot rand"></i> Điểm ngẫu nhiên (q_rand)</span>
+          <span class="leg-item"><i class="dot near"></i> Nhánh gần nhất (q_near)</span>
+          <span class="leg-item"><i class="line path"></i> Đường đi tìm được</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="rrt.js"></script>
+</body>
+</html>
